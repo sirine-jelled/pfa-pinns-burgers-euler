@@ -20,6 +20,7 @@ Auteure : Sirine Jelled (4GA, ESAT). Encadrante : Mme Naima Jbeli.
 | 29/12/2026 | PINN Burgers ν = 0,001, 1500 époques, graine 0 (hasard) | PINN vs exacte : 0,147 (cible 0,035) ; vs ref. visq. : 0,133 ; 70,0 s | Passer à ν = 0,0005 (Priorité 7) |
 | 29/12/2026 | PINN Burgers ν = 0,001, 1500 époques, graine 1 (hasard) | PINN vs exacte : 0,149 (cible 0,035) ; vs ref. visq. : 0,135 ; 68,2 s | Passer à ν = 0,0005 (Priorité 7) |
 | 29/12/2026 | PINN Burgers ν = 0,0005, 4000 époques, graine 0 (hasard) | PINN vs exacte : 0,122 (cible 0,014) ; vs ref. visq. : 0,114 ; 182,2 s. Écart marqué à faible viscosité (bloc métriques figé à vérifier) | Tester graine 1 ou regroupement / suivi intégrale |
+| 29/12/2026 | PINN Burgers ν = 0,0005, 4000 époques, graine 1 (hasard) | PINN vs exacte : 0,086 (cible 0,014) ; vs ref. visq. : 0,077 ; 181,8 s. Meilleure que graine 0 (0,122), variance notable à faible viscosité | Tester regroupement des points (Mao) ou corriger bloc métriques figé | 
 
 ### Définitions des métriques unifiées
 - `larg_10_90` : largeur effective du choc (distance entre 10 % et 90 % du saut).
