@@ -12,3 +12,4 @@
 - `benchmarks/` : figures comparatives des essais (`essai_*.png`)
 - `docs/` : note de synthèse initiale (`Note_de_synthese_PFA_2026_2027.pdf`)
 - `carnet_de_bord.md`, `journal_des_echecs.md`, `README.md` : suivi et retours d'expérience
+- `metrics/` : module des 4 métriques unifiées (`calcul_metriques.py`)
