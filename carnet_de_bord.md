@@ -22,6 +22,7 @@ Auteure : Sirine Jelled (4GA, ESAT). Encadrante : Mme Naima Jbeli.
 | 29/12/2026 | PINN Burgers ν = 0,0005, 4000 époques, graine 0 (hasard) | PINN vs exacte : 0,122 (cible 0,014) ; vs ref. visq. : 0,114 ; 182,2 s. Écart marqué à faible viscosité (bloc métriques figé à vérifier) | Tester graine 1 ou regroupement / suivi intégrale |
 | 29/12/2026 | PINN Burgers ν = 0,0005, 4000 époques, graine 1 (hasard) | PINN vs exacte : 0,086 (cible 0,014) ; vs ref. visq. : 0,077 ; 181,8 s. Meilleure que graine 0 (0,122), variance notable à faible viscosité | Tester regroupement des points (Mao) ou corriger bloc métriques figé | 
 | 29/12/2026 | PINN Burgers ν = 0,0005, 4000 époques, graine 0 (regroupé) | PINN vs exacte : 0,114 (cible 0,014) ; vs ref. visq. : 0,108 ; 179,9 s. Gain léger vs hasard graine 0 (0,122), reste au-dessus de graine 1 (0,086) | Noter dans journal_des_echecs.md ou clôturer la session |
+| 29/12/2026 | PINN Burgers ν = 0,0005, 4000 époques, graine 1 (regroupé) | PINN vs exacte : 0,087 (cible 0,014) ; vs ref. visq. : 0,079 ; 209,7 s. Quasi identique à graine 1 hasard (0,086), pas de gain net sur la variance | Documenter dans journal_des_echecs.md (Priorité 7 bouclée) |
 
 ### Définitions des métriques unifiées
 - `larg_10_90` : largeur effective du choc (distance entre 10 % et 90 % du saut).
