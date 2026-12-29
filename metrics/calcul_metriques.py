@@ -63,7 +63,34 @@ def afficher_metriques_comparatives(xc, u_ex, u_ref200, u_pinn, u0_c=None):
         deriv = derive_integrale(xc, u_courbe, u0_c)
         print(
             f"{nom:15s} | L2_exacte={l2_ex:.3f} | L2_ref={l2_ref:.3f} | "
+
             f"larg_10_90={larg:.3f} | dep={dep:.3f} | TV={tv:.3f} | derive_int={deriv:.4f}"
         )
+
+    def suivi_integrale_temporel(times, x, u_pred_t, u_ref_t):
+    """Suit l'integrale spatiale de u au cours du temps et sa derive vs t0."""
+    times = np.asarray(times, dtype=float)
+    x = np.asarray(x, dtype=float)
+    u_pred_t = np.asarray(u_pred_t, dtype=float)
+    u_ref_t = np.asarray(u_ref_t, dtype=float)
+
+    int_pred = np.array([_integrale(u_pred_t[k], x) for k in range(len(times))])
+    int_ref = np.array([_integrale(u_ref_t[k], x) for k in range(len(times))])
+
+    ecart_abs = np.abs(int_pred - int_ref)
+    denom = np.where(np.abs(int_ref) > 1e-12, np.abs(int_ref), np.nan)
+    ecart_rel = ecart_abs / denom
+    derive_t0 = int_pred - int_pred[0]
+
+    return {
+        "t": times,
+        "int_pred": int_pred,
+        "int_ref": int_ref,
+        "ecart_abs": ecart_abs,
+        "ecart_rel": ecart_rel,
+        "derive_t0": derive_t0,
+        "max_ecart": float(np.nanmax(ecart_abs)),
+        "ecart_final": float(ecart_abs[-1]),
+    }
 
     print("Ecart integrale :", ecart_integrale_relatif(xc, u_pinn, u_ref200))
