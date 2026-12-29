@@ -19,6 +19,7 @@ Auteure : Sirine Jelled (4GA, ESAT). Encadrante : Mme Naima Jbeli.
 | 29/12/2026 | Tube de Sod Euler 1D : exacte (Toro), HLL et HLLC (`solvers/euler_sod_exact_hll_hllc.py`) | p* = 0,30313 et u* = 0,92745 validés ; masse conservée (~0 à 1,1e-16) ; gain largeur contact HLLC/HLL 1,1–1,2× (N=100 : 0,0999 vs 0,1192 ; N=1600 : 0,0233 vs 0,0266) ; contact stationnaire (N=200) : 0 case pour HLLC vs 38 pour HLL. Figure : `benchmarks/sod_hll_hllc.png` | Limiteur de pente (ordre 2) et suivi temporel de l'intégrale |
 | 29/12/2026 | PINN Burgers ν = 0,001, 1500 époques, graine 0 (hasard) | PINN vs exacte : 0,147 (cible 0,035) ; vs ref. visq. : 0,133 ; 70,0 s | Passer à ν = 0,0005 (Priorité 7) |
 | 29/12/2026 | PINN Burgers ν = 0,001, 1500 époques, graine 1 (hasard) | PINN vs exacte : 0,149 (cible 0,035) ; vs ref. visq. : 0,135 ; 68,2 s | Passer à ν = 0,0005 (Priorité 7) |
+| 29/12/2026 | PINN Burgers ν = 0,0005, 4000 époques, graine 0 (hasard) | PINN vs exacte : 0,122 (cible 0,014) ; vs ref. visq. : 0,114 ; 182,2 s. Écart marqué à faible viscosité (bloc métriques figé à vérifier) | Tester graine 1 ou regroupement / suivi intégrale |
 
 ### Définitions des métriques unifiées
 - `larg_10_90` : largeur effective du choc (distance entre 10 % et 90 % du saut).
