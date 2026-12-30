@@ -23,7 +23,15 @@ Auteure : Sirine Jelled (4GA, ESAT). Encadrante : Mme Naima Jbeli.
 | 29/12/2026 | PINN Burgers ν = 0,0005, 4000 époques, graine 1 (hasard) | PINN vs exacte : 0,086 (cible 0,014) ; vs ref. visq. : 0,077 ; 181,8 s. Meilleure que graine 0 (0,122), variance notable à faible viscosité | Tester regroupement des points (Mao) ou corriger bloc métriques figé | 
 | 29/12/2026 | PINN Burgers ν = 0,0005, 4000 époques, graine 0 (regroupé) | PINN vs exacte : 0,114 (cible 0,014) ; vs ref. visq. : 0,108 ; 179,9 s. Gain léger vs hasard graine 0 (0,122), reste au-dessus de graine 1 (0,086) | Noter dans journal_des_echecs.md ou clôturer la session |
 | 29/12/2026 | PINN Burgers ν = 0,0005, 4000 époques, graine 1 (regroupé) | PINN vs exacte : 0,087 (cible 0,014) ; vs ref. visq. : 0,079 ; 209,7 s. Quasi identique à graine 1 hasard (0,086), pas de gain net sur la variance | Documenter dans journal_des_echecs.md (Priorité 7 bouclée) |
-
+### Run Burgers 1D — nu=0.0005 | 4000 epochs | seed=1 | regroupe
+- Temps : 238.2 s
+- PINN vs exacte : 0.0874 (cible visqueuse : 0.0137)
+- PINN vs ref (L2_ref) : 0.0789
+- Largeur choc 10-90 : 0.050 (PINN) vs 0.005 (Ref)
+- Oscillations : dep = 0.0097 | TV = 1.0425 (Ref : 1.000)
+- Écart intégrale (t_final) : 0.0004
+- Note affichage : `pinn_vs_ref` affiché à `0.0` dans le JSON (bug d'appel), valeur réelle `L2_ref = 0.0789`
+- Trace brute : `run_nu0.0005_ep4000_seed1_regroupe.json`
 ### Définitions des métriques unifiées
 - `larg_10_90` : largeur effective du choc (distance entre 10 % et 90 % du saut).
 - `dep` : dépassement de crête / overshoot (oscillation type Gibbs).
