@@ -47,3 +47,9 @@ Auteure : Sirine Jelled (4GA, ESAT). Encadrante : Mme Naima Jbeli.
 - **Conservation (`derive_int`) :** `2.22e-16` en périodique (cas lisse). Sur le choc non périodique, `derive_int = 6.67e-01` s'explique exactement par le flux entrant à `x = 0` (`(0.5 - 0.3)/0.3 = 0.667`).
 - **Ordre 2 (minmod + Euler explicite) :** choc plus net (`L1 = 3.24e-03` vs `7.05e-03` à `N=100`), mais dégradation en lisse (plateaux dus à l'intégration temporelle O1 sans RK2-TVD).
 - **Figure :** `benchmarks/burgers_convergence_ordre1_ordre2.png`.
+### Validation Phase 1 — Euler 1D / Tube de Sod (Toro exact + HLL / HLLC)
+- **Référence exacte (Toro) :** `p* = 0.30313`, `u* = 0.92745` (conformes aux valeurs de référence).
+- **Conservation temporelle (`ρ, ρu, E`) :** bilan de flux exact à la précision machine (`~1e-16` sur `ρ`, `ρu` et `E` pour HLL et HLLC à `N = 400`).
+- **Remarque physique :** la variation brute de quantité de mouvement (`0.18`) correspond exactement à l'impulsion de pression aux bords `(pL - pR) * t_final = (1.0 - 0.1) * 0.2 = 0.18`.
+- **Statut Phase 1 (V&V numérique) :** **100 % validée et clôturée.**
+- **Fichiers :** `solvers/euler_sod_exact_hll_hllc.py`, `benchmarks/sod_hll_hllc.png`.
