@@ -37,3 +37,8 @@ Auteure : Sirine Jelled (4GA, ESAT). Encadrante : Mme Naima Jbeli.
 - `dep` : dépassement de crête / overshoot (oscillation type Gibbs).
 - `TV` : variation totale de la solution (mesure des oscillations).
 - `écart_intégrale` : écart de ∫u dx par rapport à la référence (ici à l'instant final ; à étendre à plusieurs instants).
+### Campagne multi-graines Burgers 1D ($\nu = 0{,}0005$), 5 graines, SEEDS = [0,1,2,3,4]
+- **Run A (Adam seul, 4000 époques) :** médiane `L2_exacte = 0.1060` (IQR `0.0590`), `L2_ref = 0.0961`, `ecart_integrale = 0.0084` (~`173.4 s`).
+- **Run B (Adam + L-BFGS, 4000 époques) :** médiane `L2_exacte = 0.0425` (IQR `0.0253`), `L2_ref = 0.0273`, `ecart_integrale = 0.0016` (~`199.0 s` sur les 5 lignes `lbfgs=True`).
+- **Conclusion :** L-BFGS réduit l'erreur `L2_exacte` de **-59.9 %**, `L2_ref` de **-71.6 %** et `ecart_integrale` de **-80.9 %** (la graine 3 reste le point à surveiller : `L2_exacte = 0.1035`).
+- **Fichiers associés :** `benchmarks/multigraines_runA_adam_only.png`, `benchmarks/multigraines_runB_lbfgs.png`, `benchmarks/comparaison_runA_runB.xlsx`.
