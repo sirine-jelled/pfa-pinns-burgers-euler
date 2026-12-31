@@ -42,3 +42,8 @@ Auteure : Sirine Jelled (4GA, ESAT). Encadrante : Mme Naima Jbeli.
 - **Run B (Adam + L-BFGS, 4000 époques) :** médiane `L2_exacte = 0.0425` (IQR `0.0253`), `L2_ref = 0.0273`, `ecart_integrale = 0.0016` (~`199.0 s` sur les 5 lignes `lbfgs=True`).
 - **Conclusion :** L-BFGS réduit l'erreur `L2_exacte` de **-59.9 %**, `L2_ref` de **-71.6 %** et `ecart_integrale` de **-80.9 %** (la graine 3 reste le point à surveiller : `L2_exacte = 0.1035`).
 - **Fichiers associés :** `benchmarks/multigraines_runA_adam_only.png`, `benchmarks/multigraines_runB_lbfgs.png`, `benchmarks/comparaison_runA_runB.xlsx`.
+### Validation Phase 1 — Burgers 1D (O1 vs O2 MUSCL minmod, N = 100..1600)
+- **Ordre 1 (Rusanov & Godunov) :** ordre L1 ≈ `1.00` (lisse & choc), L2 ≈ `0.50` sur choc.
+- **Conservation (`derive_int`) :** `2.22e-16` en périodique (cas lisse). Sur le choc non périodique, `derive_int = 6.67e-01` s'explique exactement par le flux entrant à `x = 0` (`(0.5 - 0.3)/0.3 = 0.667`).
+- **Ordre 2 (minmod + Euler explicite) :** choc plus net (`L1 = 3.24e-03` vs `7.05e-03` à `N=100`), mais dégradation en lisse (plateaux dus à l'intégration temporelle O1 sans RK2-TVD).
+- **Figure :** `benchmarks/burgers_convergence_ordre1_ordre2.png`.
