@@ -37,7 +37,7 @@ Auteure : Sirine Jelled (4GA, ESAT). Encadrante : Mme Naima Jbeli.
 - `dep` : dépassement de crête / overshoot (oscillation type Gibbs).
 - `TV` : variation totale de la solution (mesure des oscillations).
 - `écart_intégrale` : écart de ∫u dx par rapport à la référence (ici à l'instant final ; à étendre à plusieurs instants).
-### Campagne multi-graines Burgers 1D ($\nu = 0{,}0005$), 5 graines, SEEDS = [0,1,2,3,4]
+### Campagne multi-graines Burgers 1D ($\nu = 0,0005$), 5 graines, SEEDS = [0,1,2,3,4]
 - **Run A (Adam seul, 4000 époques) :** médiane `L2_exacte = 0.1060` (IQR `0.0590`), `L2_ref = 0.0961`, `ecart_integrale = 0.0084` (~`173.4 s`).
 - **Run B (Adam + L-BFGS, 4000 époques) :** médiane `L2_exacte = 0.0425` (IQR `0.0253`), `L2_ref = 0.0273`, `ecart_integrale = 0.0016` (~`199.0 s` sur les 5 lignes `lbfgs=True`).
 - **Conclusion :** L-BFGS réduit l'erreur `L2_exacte` de **-59.9 %**, `L2_ref` de **-71.6 %** et `ecart_integrale` de **-80.9 %** (la graine 3 reste le point à surveiller : `L2_exacte = 0.1035`).
@@ -53,3 +53,4 @@ Auteure : Sirine Jelled (4GA, ESAT). Encadrante : Mme Naima Jbeli.
 - **Remarque physique :** la variation brute de quantité de mouvement (`0.18`) correspond exactement à l'impulsion de pression aux bords `(pL - pR) * t_final = (1.0 - 0.1) * 0.2 = 0.18`.
 - **Statut Phase 1 (V&V numérique) :** **100 % validée et clôturée.**
 - **Fichiers :** `solvers/euler_sod_exact_hll_hllc.py`, `benchmarks/sod_hll_hllc.png`.
+- **Sod MUSCL + RK2 :** comparaison HLL O1, HLLC O1 et HLLC O2 (`minmod` + RK2) dans `solvers/euler_sod_phase1.py` ; ordre L1 hors zones à `1.00` de `N=200` à `1600`, conservation à la précision machine, preuve dans `benchmarks/tableau_sod_hors_choc.md`.
