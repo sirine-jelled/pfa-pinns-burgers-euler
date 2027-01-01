@@ -25,3 +25,17 @@
 ## Lecture rapide (pour l'oral)
 - Exclure les discontinuités réduit nettement l'erreur L1 (`2.54e-03` vs `4.78e-03` pour HLL O1 à `N = 1600`) et révèle un ordre de convergence **1.00** stable pour **HLLC O2 (MUSCL minmod + RK2)**.
 - L'ordre hors zones de HLLC O2 reste **1.00** (et non 2.00) car le limiteur `minmod` redescend à l'ordre 1 aux coins de la détente qui restent dans le domaine évalué.
+## Erreur L2 relative sur les variables conservées (`HLLC ordre 2`, Tube de Sod)
+
+| Zone | N | `rho` (ordre) | `rho*u` (ordre) | `E` (ordre) |
+| :--- | :---: | :---: | :---: | :---: |
+| **Globale** | 100 | `2.46e-02` (—) | `7.26e-02` (—) | `2.45e-02` (—) |
+| **Globale** | 200 | `1.72e-02` (`0.52`) | `5.18e-02` (`0.49`) | `1.66e-02` (`0.56`) |
+| **Globale** | 400 | `1.31e-02` (`0.39`) | `3.90e-02` (`0.41`) | `1.17e-02` (`0.51`) |
+| **Globale** | 800 | `1.02e-02` (`0.35`) | `3.04e-02` (`0.36`) | `8.73e-03` (`0.42`) |
+| **Globale** | 1600 | `7.48e-03` (`0.45`) | `2.10e-02` (`0.54`) | `5.02e-03` (`0.80`) |
+| **Hors zones** | 100 | `1.19e-02` (—) | `3.61e-02` (—) | `1.47e-02` (—) |
+| **Hors zones** | 200 | `6.65e-03` (`0.84`) | `2.13e-02` (`0.76`) | `8.42e-03` (`0.80`) |
+| **Hors zones** | 400 | `3.70e-03` (`0.85`) | `1.22e-02` (`0.80`) | `4.78e-03` (`0.82`) |
+| **Hors zones** | 800 | `2.03e-03` (`0.86`) | `6.93e-03` (`0.82`) | `2.67e-03` (`0.84`) |
+| **Hors zones** | 1600 | `1.11e-03` (`0.87`) | `3.87e-03` (`0.84`) | `1.48e-03` (`0.85`) |
