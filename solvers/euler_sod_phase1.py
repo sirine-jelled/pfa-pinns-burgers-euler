@@ -1,7 +1,7 @@
 # Phase 1 (V&V) : tube de Sod, version COMPLETE
 #
 #   1.2  erreur HORS des zones de choc et de contact
-#   1.3  erreurs sur les VARIABLES CONSERVEES (rho, rho*u, E)
+#   1.3  erreurs sur les VARIABLES CONSERVEES (rho, rho*u, E) - L1 et L2
 #   1.4  solveur d'ordre 2 (reconstruction MUSCL avec limiteur minmod + Runge-Kutta 2)
 #   +    derive de conservation sur TOUT le temps (pas seulement a la fin)
 #
@@ -209,8 +209,30 @@ def err_L1(a, a_ex, masque=None):
     return np.sum(np.abs(a - a_ex)) / np.sum(np.abs(a_ex))
 
 
+def err_L2(a, a_ex, masque=None):
+    if masque is not None:
+        a, a_ex = a[masque], a_ex[masque]
+    return np.sqrt(np.sum((a - a_ex) ** 2) / np.sum(a_ex ** 2))
+
+
 def ordres(liste):
     return [None] + [np.log2(liste[i - 1] / liste[i]) for i in range(1, len(liste))]
+
+
+def afficher_tableau(nom, norme, titre, donnees):
+    print("=" * 96)
+    print(f"{nom} : erreur {norme} relative {titre}")
+    print("=" * 96)
+    print(f"{'N':>6} | " + " | ".join(f"{v:>9} {'ordre':>6}" for v in VARIABLES))
+    print("-" * 96)
+    o = {v: ordres(donnees[v]) for v in VARIABLES}
+    for k, N in enumerate(MAILLAGES):
+        cellules = []
+        for v in VARIABLES:
+            ordre_txt = "" if o[v][k] is None else f"{o[v][k]:.2f}"
+            cellules.append(f"{donnees[v][k]:>9.2e} {ordre_txt:>6}")
+        print(f"{N:>6} | " + " | ".join(cellules))
+    print()
 
 
 CONFIGS = [("HLL", 1), ("HLLC", 1), ("HLLC", 2)]
@@ -227,8 +249,10 @@ if __name__ == "__main__":
     res = {}
     for schema, ordre in CONFIGS:
         nom = f"{schema} ordre {ordre}"
-        glob = {v: [] for v in VARIABLES}
-        hors = {v: [] for v in VARIABLES}
+        glob_L1 = {v: [] for v in VARIABLES}
+        hors_L1 = {v: [] for v in VARIABLES}
+        glob_L2 = {v: [] for v in VARIABLES}
+        hors_L2 = {v: [] for v in VARIABLES}
         deriv = []
         for N in MAILLAGES:
             x, U, derive = resoudre(N, schema, ordre)
@@ -237,25 +261,17 @@ if __name__ == "__main__":
             masque = (np.abs(x - x_contact) > DEMI_LARGEUR_CONTACT) & \
                      (np.abs(x - x_choc) > DEMI_LARGEUR_CHOC)
             for i, v in enumerate(VARIABLES):
-                glob[v].append(err_L1(U[i], U_ex[i]))
-                hors[v].append(err_L1(U[i], U_ex[i], masque))
+                glob_L1[v].append(err_L1(U[i], U_ex[i]))
+                hors_L1[v].append(err_L1(U[i], U_ex[i], masque))
+                glob_L2[v].append(err_L2(U[i], U_ex[i]))
+                hors_L2[v].append(err_L2(U[i], U_ex[i], masque))
             deriv.append(derive)
-        res[nom] = dict(glob=glob, hors=hors, deriv=deriv)
+        res[nom] = dict(glob_L1=glob_L1, hors_L1=hors_L1, glob_L2=glob_L2, hors_L2=hors_L2, deriv=deriv)
 
-        for titre, donnees in (("GLOBALE", glob), ("HORS zones de choc et de contact", hors)):
-            print("=" * 96)
-            print(f"{nom} : erreur L1 relative {titre}")
-            print("=" * 96)
-            print(f"{'N':>6} | " + " | ".join(f"{v:>9} {'ordre':>6}" for v in VARIABLES))
-            print("-" * 96)
-            o = {v: ordres(donnees[v]) for v in VARIABLES}
-            for k, N in enumerate(MAILLAGES):
-                cellules = []
-                for v in VARIABLES:
-                    ordre_txt = "" if o[v][k] is None else f"{o[v][k]:.2f}"
-                    cellules.append(f"{donnees[v][k]:>9.2e} {ordre_txt:>6}")
-                print(f"{N:>6} | " + " | ".join(cellules))
-            print()
+        for titre, donnees in (("GLOBALE", glob_L1), ("HORS zones de choc et de contact", hors_L1)):
+            afficher_tableau(nom, "L1", titre, donnees)
+        for titre, donnees in (("GLOBALE", glob_L2), ("HORS zones de choc et de contact", hors_L2)):
+            afficher_tableau(nom, "L2", titre, donnees)
 
         print(f"{nom} : derive de conservation MAXIMALE sur tout le temps (absolue)")
         print(f"{'N':>6} | {'masse':>10} | {'quantite mvt':>12} | {'energie':>10}")
@@ -278,12 +294,12 @@ if __name__ == "__main__":
 
     ref = np.array(MAILLAGES, dtype=float)
     for nom, r in res.items():
-        axes[1].loglog(MAILLAGES, r["glob"]["rho"], "o-", label=nom)
-        axes[2].loglog(MAILLAGES, r["hors"]["rho"], "o-", label=nom)
-    axes[1].loglog(ref, res["HLL ordre 1"]["glob"]["rho"][0] * ref[0] / ref, "k:", label="pente -1")
+        axes[1].loglog(MAILLAGES, r["glob_L1"]["rho"], "o-", label=nom)
+        axes[2].loglog(MAILLAGES, r["hors_L1"]["rho"], "o-", label=nom)
+    axes[1].loglog(ref, res["HLL ordre 1"]["glob_L1"]["rho"][0] * ref[0] / ref, "k:", label="pente -1")
     axes[1].set_title("Erreur L1 sur rho : GLOBALE")
-    axes[2].loglog(ref, res["HLL ordre 1"]["hors"]["rho"][0] * ref[0] / ref, "k:", label="pente -1")
-    axes[2].loglog(ref, res["HLLC ordre 2"]["hors"]["rho"][0] * (ref[0] / ref) ** 2, "k-.",
+    axes[2].loglog(ref, res["HLL ordre 1"]["hors_L1"]["rho"][0] * ref[0] / ref, "k:", label="pente -1")
+    axes[2].loglog(ref, res["HLLC ordre 2"]["hors_L1"]["rho"][0] * (ref[0] / ref) ** 2, "k-.",
                    label="pente -2")
     axes[2].set_title("Erreur L1 sur rho : HORS choc et contact")
     for ax in axes[1:]:
