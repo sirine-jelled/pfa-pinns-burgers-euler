@@ -54,3 +54,4 @@ Auteure : Sirine Jelled (4GA, ESAT). Encadrante : Mme Naima Jbeli.
 - **Statut Phase 1 (V&V numérique) :** **100 % validée et clôturée.**
 - **Fichiers :** `solvers/euler_sod_exact_hll_hllc.py`, `benchmarks/sod_hll_hllc.png`.
 - **Sod MUSCL + RK2 :** comparaison HLL O1, HLLC O1 et HLLC O2 (`minmod` + RK2) dans `solvers/euler_sod_phase1.py` ; ordre L1 hors zones à `1.00` de `N=200` à `1600`, conservation à la précision machine, preuve dans `benchmarks/tableau_sod_hors_choc.md`.
+- **Référence Cole-Hopf :** validation de la référence visqueuse fine (`N = 2048`, `nu = 0.01`, `t = 0.2`) contre Cole-Hopf (`L1 = 1.502e-03`, `L2 = 2.133e-03`), preuve dans `benchmarks/validation_cole_hopf_ref.png`.
